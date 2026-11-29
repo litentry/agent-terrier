@@ -1,6 +1,6 @@
 # Architecture and ownership
 
-This document owns the public component inventory and trust boundaries. Start with the [quickstart](wiki/quickstart.md); [qualification and limits](wiki/qualification.md) records exact tested revisions, platforms and remaining release gates. Behavior belongs in the guides linked here rather than a second implementation or a chronological migration log.
+This document owns the public component inventory and trust boundaries. Start with the [quickstart](wiki/quickstart.md). [Qualification and limits](wiki/qualification.md) records exact tested revisions, platforms and release scope. Behavior belongs in the linked guides.
 
 ## Components
 
