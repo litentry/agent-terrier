@@ -1,4 +1,4 @@
-**Status: local development acceptance passed for the recorded configuration.** The [machine-readable manifest](../qualification/localhost-macos-arm64-2026-11-03.json) records the independent public build, exact image, offline application check, browser checks and measurements. The release remains open while [hosted-history review](https://github.com/litentry/agent-terrier/issues/2) awaits confirmation. A current-source privacy review does not certify retained historical content.
+**The first local development release is available.** [Agent Terrier v0.1.0](https://github.com/litentry/agent-terrier/releases/tag/v0.1.0) provides the source, a Linux ARM64 Docker runtime archive, an exact release manifest and SHA-256 checksums. The [November 3 baseline manifest](../qualification/localhost-macos-arm64-2026-11-03.json) records the independent public build, offline application check, browser checks and measurements. The [release qualification issue](https://github.com/litentry/agent-terrier/issues/11) records the later protected audit qualification. The maintainers waived [hosted-history cleanup](https://github.com/litentry/agent-terrier/issues/2) as a release requirement. Cleanup remains unconfirmed.
 
 ## Tested configuration
 
@@ -54,6 +54,6 @@ The final console static output (15 files), display output (15 files) and WASM p
 - Browser pending transactions are in memory. Keep the tab open until completion; reload or sign-out loses the recovery record.
 - Disk controls detect low space and excess usage; they are not hard per-agent filesystem quotas.
 - Same-version restart, retained data and bounded port-manifest migration have evidence. Arbitrary old-state upgrades, production data migration and bit-identical builds are not promised.
-- The source/image combination is recorded, but a general binary registry release and retained hosted-history clearance have not been completed.
+- The release distributes the qualified runtime as a Docker archive. The setup still builds host binaries and the browser console from the pinned source.
 
 Historical reports keep their original results, including failures and unqualified paths. New evidence supersedes their scope only where this page explicitly records another check.
