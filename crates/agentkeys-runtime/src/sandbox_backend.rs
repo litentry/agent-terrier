@@ -121,12 +121,14 @@ pub trait SandboxRuntime: Send + Sync {
         sandbox_id: &str,
         port: u16,
     ) -> Option<(String, Vec<(String, String)>)>;
+    #[cfg(feature = "docker")]
     fn instance_mgmt_endpoint(&self, sandbox_id: &str) -> Option<(String, Vec<(String, String)>)> {
         self.instance_endpoint(
             sandbox_id,
             agentkeys_protocol::sandbox_env::SANDBOX_BRIDGE_PORT,
         )
     }
+    #[cfg(feature = "docker")]
     fn instance_daemon_endpoint(
         &self,
         sandbox_id: &str,
@@ -145,10 +147,12 @@ impl SandboxBackend {
         Self(runtime)
     }
 
+    #[cfg(feature = "docker")]
     pub async fn from_env() -> Result<Option<Self>> {
         Self::from_lookup(|name| std::env::var(name).ok()).await
     }
 
+    #[cfg(feature = "docker")]
     pub async fn from_lookup(lookup: impl Fn(&str) -> Option<String>) -> Result<Option<Self>> {
         let Some(config) = crate::docker_runtime::DockerConfig::from_lookup(&lookup)? else {
             anyhow::ensure!(
@@ -176,6 +180,7 @@ mod tests {
     use super::*;
 
     #[tokio::test]
+    #[cfg(feature = "docker")]
     async fn environment_configuration_has_no_unmanaged_fallback() {
         assert!(SandboxBackend::from_lookup(|_| None)
             .await

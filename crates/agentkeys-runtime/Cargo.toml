@@ -7,24 +7,58 @@ license.workspace = true
 [package.metadata.terrier]
 qualification-only-tests = ["docker_local", "docker_managed"]
 
+[features]
+default = ["docker"]
+docker = [
+    "dep:agentkeys-core",
+    "dep:agentkeys-protocol",
+    "dep:clap",
+    "dep:hex",
+    "dep:httparse",
+    "dep:libc",
+    "dep:rand_core",
+    "dep:reqwest",
+    "dep:serde",
+    "dep:serde_json",
+    "dep:subtle",
+    "dep:tempfile",
+    "dep:zeroize",
+]
+
 [dependencies]
-agentkeys-core = { workspace = true }
-agentkeys-protocol = { workspace = true }
+agentkeys-core = { workspace = true, optional = true }
+agentkeys-protocol = { workspace = true, optional = true }
 anyhow = { workspace = true }
 async-trait = { workspace = true }
-clap = { version = "4", features = ["derive"] }
-hex = "0.4"
-httparse = "1"
-libc = "0.2"
-rand_core = { version = "0.6", features = ["std"] }
-reqwest = { version = "0.12", features = ["json"] }
-serde = { workspace = true }
-serde_json = { workspace = true }
-subtle = "2.6"
+clap = { version = "4", features = ["derive"], optional = true }
+hex = { version = "0.4", optional = true }
+httparse = { version = "1", optional = true }
+libc = { version = "0.2", optional = true }
+rand_core = { version = "0.6", features = ["std"], optional = true }
+reqwest = { version = "0.12", features = ["json"], optional = true }
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+subtle = { version = "2.6", optional = true }
 tokio = { workspace = true }
-tempfile = "3"
-zeroize = { workspace = true }
+tempfile = { version = "3", optional = true }
+zeroize = { workspace = true, optional = true }
 
 [dev-dependencies]
 axum = { version = "0.7", features = ["json"] }
 uuid = { version = "1", features = ["v4"] }
+
+[[bin]]
+name = "agent-terrier-runtime"
+required-features = ["docker"]
+
+[[bin]]
+name = "agent-terrier-reset-runtime"
+required-features = ["docker"]
+
+[[test]]
+name = "docker_local"
+required-features = ["docker"]
+
+[[test]]
+name = "docker_managed"
+required-features = ["docker"]

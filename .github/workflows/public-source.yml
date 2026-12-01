@@ -59,6 +59,14 @@ jobs:
           plugins: ${{ steps.affected.outputs.plugins }}
           contracts: ${{ steps.affected.outputs.contracts }}
           provisioner: ${{ steps.affected.outputs.provisioner }}
+      - name: Check the runtime interface without Docker
+        run: |
+          cargo check --locked -p agentkeys-runtime --no-default-features
+          dependencies=$(cargo tree --locked -p agentkeys-runtime --no-default-features --edges normal --no-dedupe --prefix none)
+          if printf '%s\n' "$dependencies" | grep -E '^agentkeys-' | grep -v '^agentkeys-runtime '; then
+            echo 'The runtime interface must not pull in other product crates.' >&2
+            exit 1
+          fi
       - name: Run core and affected PR checks
         if: github.event_name == 'pull_request'
         run: python3 terrier test affected --changed-files-json "${RUNNER_TEMP}/changed-files.json" --online --report "${RUNNER_TEMP}/core-lane.json"
