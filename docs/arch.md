@@ -62,6 +62,8 @@ Owner operations reuse canonical account derivation, calldata, P-256 signatures 
 
 `agentkeys-runtime` owns `SandboxRuntime`, `DockerRuntime`, lifecycle serialization, image identity and managed process supervision. Broker creation, reconnect, health, restart and removal use this owner. An explicit Unix socket and preloaded immutable image are required; startup does not pull an image. Namespaced device/actor labels and mount ownership are checked before reuse or removal.
 
+An adapter implementing `SandboxRuntime` can consume `agentkeys-runtime` with `default-features = false`. This exposes the lifecycle interface, types and shared helpers without the local Docker implementation or its product dependencies. Agent Terrier's local broker uses the default `docker` feature.
+
 Managed agents run unprivileged with no container networking, no published ports, a read-only root filesystem, bounded CPU/memory/processes and one private state volume. No host filesystem or Docker socket is mounted into the agent. The approved [development disk policy](wiki/docker-qualification.md#development-disk-policy) refuses low space and stops an over-limit agent while retaining its volume; it is not a hard filesystem quota.
 
 `RuntimeBootstrap` owns the bounded, versioned stdin frame. It carries the local chain profile and allowlisted fields after transport readiness, not Docker environment metadata. The controller keeps the stream open for the lifetime of the daemon and agent loop; EOF, signals, child failure and partial startup stop both. An exclusive state lock rejects a second writer. Bootstrap credentials are not persisted; the protocol-owned volume layout retains conversations.
