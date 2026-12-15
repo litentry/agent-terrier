@@ -1,0 +1,11 @@
+[package]
+license.workspace = true
+name = "agentkeys-protocol-shared"
+version = "0.1.0"
+edition = "2021"
+description = "Portable lifecycle, decision, knowledge history and preset contracts"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+ts-rs = { version = "10", features = ["no-serde-warnings"] }

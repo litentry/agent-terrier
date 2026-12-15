@@ -24,15 +24,14 @@ mod channel_doc;
 mod registries;
 pub mod sandbox_actions;
 mod session_window;
-mod systemone;
 mod worker_url;
+pub use agentkeys_protocol_shared::*;
 pub use app_template::*;
 pub use capability_catalog::*;
 pub use card::*;
 pub use channel_doc::*;
 pub use registries::*;
 pub use session_window::*;
-pub use systemone::*;
 pub use worker_url::*;
 
 /// Op discriminator that maps onto the four broker cap-mint endpoints. The
@@ -526,72 +525,6 @@ impl ChannelEventKind {
     pub fn parse(s: &str) -> Option<Self> {
         Self::ALL.iter().copied().find(|k| k.as_str() == s)
     }
-}
-
-/// #693 — the launch / pull lifecycle a delegate publishes on its own feeds
-/// (`ChannelEventKind::Lifecycle`, JSON body): `booting` → `restoring` (checkpoint) → `syncing` (k of n namespaces)
-/// → `ready`; `degraded` when the engine is down or a pull failed (chat still
-/// answers — the mirror is never load-bearing); `pulling` while a periodic
-/// pass runs. Counts and milliseconds only — never a line of knowledge.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ts_rs::TS)]
-#[ts(export, export_to = "../../../apps/parent-control/lib/generated/")]
-#[serde(rename_all = "lowercase")]
-pub enum LifecycleStage {
-    Booting,
-    Restoring,
-    Syncing,
-    Ready,
-    Degraded,
-    Pulling,
-}
-
-impl LifecycleStage {
-    pub fn as_str(&self) -> &'static str {
-        match self {
-            LifecycleStage::Booting => "booting",
-            LifecycleStage::Restoring => "restoring",
-            LifecycleStage::Syncing => "syncing",
-            LifecycleStage::Ready => "ready",
-            LifecycleStage::Degraded => "degraded",
-            LifecycleStage::Pulling => "pulling",
-        }
-    }
-
-    /// A turn may run: the knowledge is there (or a periodic pass is merely
-    /// refreshing it).
-    pub fn answers(&self) -> bool {
-        matches!(self, LifecycleStage::Ready | LifecycleStage::Pulling)
-    }
-}
-
-/// #693 — one lifecycle report (the body of a `lifecycle` event).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ts_rs::TS)]
-#[ts(export, export_to = "../../../apps/parent-control/lib/generated/")]
-pub struct DelegateLifecycle {
-    pub stage: LifecycleStage,
-    /// One human line: `"2 of 3 namespaces"`, `"engine unreachable"`.
-    pub detail: String,
-    /// Namespaces pulled so far / in total (a syncing pass).
-    pub done: u32,
-    pub total: u32,
-    /// Lines mirrored / deleted by the last pass.
-    #[ts(type = "number")]
-    pub mirrored: u64,
-    #[ts(type = "number")]
-    pub deleted: u64,
-    /// Milliseconds the last pass (or stage) took.
-    #[ts(type = "number")]
-    pub ms: u64,
-    /// Stage-tagged errors of the last pass (`"fetch travel: …"`).
-    pub errors: Vec<String>,
-    #[ts(type = "number")]
-    pub ts_millis: u64,
-    /// The receipt of the pass's durable audit row (op_kind 105): the
-    /// `envelope_hash` the audit worker answered, so a reader fetches the REAL
-    /// row by hash. Only on the report that ends a pull pass whose row landed.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[ts(optional)]
-    pub audit_envelope_hash: Option<String>,
 }
 
 /// #694 — the reserved keyed object holding a checkpoint of the delegate's
@@ -4054,10 +3987,6 @@ pub mod hosted_gateway;
 pub mod console;
 
 pub mod console_chain;
-
-pub mod knowledge_history;
-
-pub mod presets;
 
 pub mod classify;
 

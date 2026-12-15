@@ -6,7 +6,7 @@ from . import contracts
 
 
 PACKAGE_COMPONENTS = {
-    "agentkeys-protocol": "protocol", "agentkeys-runtime": "runtime",
+    "agentkeys-protocol-shared": "protocol", "agentkeys-protocol": "protocol", "agentkeys-runtime": "runtime",
     "agentkeys-broker-server": "broker", "agentkeys-mock-server": "signer",
     "agentkeys-gate": "relay", "agentkeys-bundler": "bundler",
     "agentkeys-daemon": "daemon", "agentkeys-local-store": "storage", "agentkeys-cli": "cli",
