@@ -53,6 +53,20 @@ int main(void)
               strncmp(dsig, "0x", 2) == 0 && strlen(dsig) == 132,
           "delegation_sig is 0x + 130 hex (r||s||v) — the worker's #369 input");
 
+    char cap_signature[133] = {0};
+    check(ak_device_cap_pop_sig(priv, "0xAABB", "0xccdd", "channel-pub:example",
+                               "channel_publish", "channel", "00112233", 1700000000ULL,
+                               cap_signature, sizeof(cap_signature)) == AK_OK &&
+              strncmp(cap_signature, "0x", 2) == 0 && strlen(cap_signature) == 132,
+          "cap proof signature is 0x + 130 hex");
+    char previous_signature[sizeof(cap_signature)];
+    memcpy(previous_signature, cap_signature, sizeof(cap_signature));
+    check(ak_device_cap_pop_sig(priv, "0xAABB", "0xccdd", "channel-pub:example",
+                               "channel_publish", "channel", NULL, 1700000000ULL,
+                               cap_signature, sizeof(cap_signature)) == AK_NULL_PTR &&
+              memcmp(cap_signature, previous_signature, sizeof(cap_signature)) == 0,
+          "null nonce leaves signature output unchanged");
+
     // Error paths: a short buffer and a null pointer must report, not corrupt.
     char tiny[4];
     check(ak_device_key_hash(addr, tiny, sizeof(tiny)) == AK_BUFFER_TOO_SMALL,
