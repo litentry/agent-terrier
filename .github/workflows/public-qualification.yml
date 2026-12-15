@@ -48,6 +48,8 @@ jobs:
           cargo clippy --workspace --all-targets -- -D warnings
       - name: Shared component checks
         run: python3 terrier test focused --component ui --component display --component dsh --component managed --component contracts --component provisioner --online --report "${RUNNER_TEMP}/component-checks.json"
+      - name: Link and exercise the public device C interface
+        run: bash crates/agentkeys-device-core/test-ffi.sh
       - name: Build the public website required by CLI acceptance
         run: npm --prefix apps/parent-control run build
       - name: Build the public service executables
