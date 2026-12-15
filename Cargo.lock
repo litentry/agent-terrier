@@ -408,10 +408,20 @@ name = "agentkeys-protocol"
 version = "0.1.0"
 dependencies = [
  "agentkeys-catalog",
+ "agentkeys-protocol-shared",
  "serde",
  "serde_json",
  "ts-rs",
  "url",
+]
+
+[[package]]
+name = "agentkeys-protocol-shared"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-rs",
 ]
 
 [[package]]

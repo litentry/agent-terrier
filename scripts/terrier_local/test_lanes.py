@@ -16,16 +16,18 @@ from . import contracts, affected
 COMPONENTS = ("protocol", "runtime", "broker", "signer", "relay", "bundler", "daemon", "storage", "cli", "ui", "display", "dsh", "managed", "contracts", "provisioner", "chain", "services", "agents", "website", "security", "audit")
 REGRESSION_TIMEOUT_SECONDS = 3600
 RUNTIME_SUITE = ("runtime", "agentkeys-runtime", "--lib", None, "")
+SHARED_PROTOCOL = ("protocol-shared", "agentkeys-protocol-shared", "--lib", None, "")
 CORE = (
     ("protocol", "agentkeys-protocol", "--lib", None, ""),
     ("capability", "agentkeys-core", "--lib", None, "capability_verify::tests"),
     ("atomic-files", "agentkeys-core", "--test", "atomic_secret", ""),
     ("device-custody", "agentkeys-core", "--test", "device_key_custody", ""),
     RUNTIME_SUITE,
+    SHARED_PROTOCOL,
 )
 RUST_COMPONENTS = {
     "audit": [("audit-archive", "agentkeys-worker-audit", "--lib", None, "")],
-    "protocol": [CORE[0]],
+    "protocol": [CORE[0], SHARED_PROTOCOL],
     "runtime": [RUNTIME_SUITE],
     "bundler": [("bundler", "agentkeys-bundler", "--lib", None, "")],
     "relay": [("relay", "agentkeys-gate", "--lib", None, ""),

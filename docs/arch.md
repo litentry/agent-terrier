@@ -7,7 +7,7 @@ This document owns the public component inventory and trust boundaries. Start wi
 | Component | Canonical owner | Consumers |
 |---|---|---|
 | Shared identity and cryptographic primitives | `crates/agentkeys-types`, `crates/agentkeys-device-core`, `crates/agentkeys-core` | Native and browser clients, broker and workers |
-| Transport-free wire schemas | `crates/agentkeys-protocol` | Native clients and browser WASM |
+| Transport-free wire schemas | `crates/agentkeys-protocol` re-exports the portable lifecycle, knowledge history, preset and decision definitions from `crates/agentkeys-protocol-shared` | Native clients and browser WASM |
 | Native service client | `crates/agentkeys-backend-client` | CLI and daemon |
 | Browser service client | `crates/agentkeys-web-core` | Web console and browser display |
 | Authorization and request coordination | `crates/agentkeys-broker-server` | Product clients and workers |
