@@ -10,7 +10,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deterministic:
-    runs-on: ubuntu-latest
+    # The locked Playwright release has Chromium builds and dependencies for Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
       AGENT_TERRIER_TEST_DOCKER_SOCKET: /var/run/docker.sock
